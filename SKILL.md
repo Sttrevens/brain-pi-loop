@@ -56,7 +56,7 @@ VERIFY: exact tests, runtime checks, and evidence
 HANDOFF: changed paths, commands/results, risks, and remaining gaps
 ```
 
-   Keep stable project rules and history in a repository file the executor reads (a state or handoff doc). The contract then carries only the task delta and path references. Ask for a HANDOFF that maps each falsifier to its evidence: a test name or `file:line`, and each command with its one-line result.
+   Keep stable project rules and history in a repository file the executor reads (a state or handoff doc). The contract then carries only the task delta and path references. Target **one cohesive invariant (~200–400 effective production lines, excluding tests, docs, lockfiles, generated assets, and pure renames)** per contract and commit: oversized multi-module runs inflate executor latency, dilute review recall, and amplify downstream ship-gate Round-2 regressions. When work spans multiple subsystems or would exceed ~600–800 production lines, split it upfront into sequential verifiable slices (review and commit each slice before dispatching the next); if a single cohesive module genuinely cannot be split cleanly, state that structural boundary in the contract. Ask for a HANDOFF that maps each falsifier to its evidence: a test name or `file:line`, and each command with its one-line result.
 3. For architectural or ambiguous work, make phase 1 a design checkpoint: the executor writes a bounded plan file and ends its turn. Review that file, then resume the same session to implement. A design error then costs one short review instead of a rewrite.
 4. Use a worktree only when parallel writers or unrelated user changes require isolation; otherwise work in the checkout the user expects. Preserve unrelated user changes.
 5. Start one named Pi session per task with only the required tools, detached from the brain's shell, from a background shell:
@@ -108,6 +108,7 @@ codex exec --skip-git-repo-check --json -o <final.json> resume <thread_id> "<fin
 - Polling a running executor or reading its session file instead of waiting for the notification.
 - Restating repository rules and history in every contract instead of pointing to the file that holds them.
 - Reading a whole diff when anchored evidence and the gates decide the review.
+- Bundling unrelated subsystems into a single oversized contract (>600–800 effective production lines) instead of splitting upfront into sequential verifiable slices (~200–400 prod lines each).
 
 For configuration schema, OS-specific setup, migration paths, and compact output fields, read [references/setup.md](references/setup.md).
 
